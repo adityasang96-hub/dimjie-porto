@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio Dimas Aditya Putra</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <!-- Icon CDN: FontAwesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    /* Reset & Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+      background-color: #f9fdfa;
+      color: #2f4f4f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    a:hover {
+      color: #2e8b57;
+    }
+
+    /* Navbar */
+    nav {
+      background: white;
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+      transition: background-color 0.3s ease;
+    }
+    .nav-container {
+      max-width: 1024px;
+      margin: auto;
+      display: flex;
+      padding: 0.75rem 1rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #2e8b57;
+      user-select: none;
+    }
+    ul.nav-menu {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    ul.nav-menu li a {
+      position: relative;
+      font-weight: 500;
+      padding: 0.3rem 0;
+      transition: color 0.3s ease;
+    }
+    ul.nav-menu li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #2e8b57;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    ul.nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger for mobile */
+    #nav-toggle {
+      display: none;
+    }
+    label[for="nav-toggle"] {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #2e8b57;
+    }
+
+    /* Hero Section */
+    #home {
+      max-width: 1024px;
+      margin: 3rem auto 4rem;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    #home .hero-text {
+      flex: 1;
+    }
+    #home h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #2e8b57;
+    }
+    #home p {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #555d50;
+      max-width: 480px;
+    }
+    #home .hero-img {
+      flex-shrink: 0;
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 4px solid #2e8b57;
+      box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+    }
+    #home .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Section common */
+    section {
+      max-width: 1024px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    section h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #2e8b57;
+      border-left: 5px solid #2e8b57;
+      padding-left: 0.5rem;
+      user-select: none;
+    }
+
+    /* Tentang Saya */
+    #tentang ul {
+      list-style: none;
+      max-width: 480px;
+      margin-top: 1rem;
+      font-weight: 500;
+      color: #3a4a35;
+    }
+    #tentang ul li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #c9dcca;
+    }
+
+    /* Keahlian with progress bars */
+    #keahlian .skill {
+      margin-bottom: 1.5rem;
+      max-width: 480px;
+      user-select: none;
+    }
+    #keahlian .skill-label {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #356a3f;
+    }
+    #keahlian .progress-bar {
+      background-color: #d5e5d9;
+      border-radius: 50px;
+      overflow: hidden;
+      height: 18px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+    #keahlian .progress-fill {
+      height: 100%;
+      background-color: #2e8b57;
+      width: 0%;
+      border-radius: 50px;
+      transition: width 1.5s ease;
+    }
+
+    /* Kontak */
+    #kontak {
+      max-width: 480px;
+    }
+    #kontak ul {
+      list-style: none;
+      margin-top: 1rem;
+      padding-left: 0;
+      font-weight: 500;
+    }
+    #kontak ul li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #2e8b57;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+    #kontak ul li a {
+      color: inherit;
+      font-weight: 600;
+    }
+    #kontak ul li:hover {
+      color: #5f9e62;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      #home {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 2rem;
+      }
+      #home .hero-img {
+        width: 160px;
+        height: 160px;
+        margin: 0 auto;
+      }
+
+      ul.nav-menu {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 56px;
+        right: 1rem;
+        border-radius: 8px;
+        width: 160px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      }
+      ul.nav-menu.show {
+        display: flex;
+      }
+      ul.nav-menu li {
+        margin: 0.5rem 1rem;
+      }
+      label[for="nav-toggle"] {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav role="navigation" aria-label="Main Navigation">
+    <div class="nav-container">
+      <div class="nav-brand" aria-label="Brand Name">Dimas Aditya Putra</div>
+      <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" />
+      <label for="nav-toggle" aria-controls="nav-menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </label>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" tabindex="0">Home</a></li>
+        <li><a href="#tentang" tabindex="0">Tentang</a></li>
+        <li><a href="#keahlian" tabindex="0">Keahlian</a></li>
+        <li><a href="#kontak" tabindex="0">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" aria-label="Hero Section Introduction">
+      <div class="hero-text">
+        <h1>Halo, saya Dimas Aditya Putra</h1>
+        <p>
+          Siswa SMK jurusan Rekayasa Perangkat Lunak yang tertarik di bidang desain grafis, motion graphic, dan pemrograman. Belajar pelan-pelan tapi konsisten.
+        </p>
+      </div>
+      <div class="hero-img" aria-label="Foto Profil Dimas Aditya Putra">
+          <img src="masdim.jpg">
+      </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="tentang" aria-labelledby="tentang-title" tabindex="-1">
+      <h2 id="tentang-title">Tentang Saya</h2>
+      <ul>
+        <li><strong>Nama:</strong> Dimas Aditya Putra</li>
+        <li><strong>Sekolah:</strong> SMK Angkasa 1 Margahayu</li>
+        <li><strong>Jurusan:</strong> RPL/PPLG</li>
+        <li><strong>Kelas:</strong> (X-PPLG 3)</li>
+        <li><strong>Keahlian:</strong> Desain Grafis, Motion Graphic, Ngoding sikit sikit lah ya</li>
+        <li><strong>Hobi:</strong> (ngedit, futsal dan lain lain )</li>
+        <li><strong>Makanan Favorit:</strong> (dimsum)</li>
+      </ul>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian" aria-labelledby="keahlian-title" tabindex="-1">
+      <h2 id="keahlian-title">Keahlian</h2>
+      <div class="skill" aria-label="Keahlian Desain Grafis">
+        <div class="skill-label">Desain Grafis</div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-label="Desain Grafis 85 persen">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="skill" aria-label="Keahlian Motion Graphic">
+        <div class="skill-label">Motion Graphic</div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="Motion Graphic 75 persen">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="skill" aria-label="Keahlian HTML">
+        <div class="skill-label">HTML</div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-label="HTML 70 persen">
+          <div class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" aria-labelledby="kontak-title" tabindex="-1">
+      <h2 id="kontak-title">Kontak</h2>
+      <ul>
+        <li>
+          <i class="fa-regular fa-envelope"></i>
+          <a href="mailto:tyaa64514@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Kirim email ke tyaa64514@gmail.com">
+            tyaa64514@gmail.com
+          </a>
+        </li>
+        <li>
+          <i class="fa-brands fa-instagram"></i>
+          <a href="https://instagram.com/masdiimas_17" target="_blank" rel="noopener noreferrer" aria-label="Instagram masdiimas_17">
+            masdiimas_17
+          </a>
+        </li>
+        <li>
+          <i class="fa-brands fa-tiktok"></i>
+          <a href="https://tiktok.com/@aadityaputra_" target="_blank" rel="noopener noreferrer" aria-label="Tiktok aadityaputra_">
+            aadityaputra_
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById("nav-toggle");
+    const navMenu = document.getElementById("nav-menu");
+    navToggle.addEventListener("change", () => {
+      if (navToggle.checked) {
+        navMenu.classList.add("show");
+        navToggle.nextElementSibling.setAttribute("aria-expanded", "true");
+      } else {
+        navMenu.classList.remove("show");
+        navToggle.nextElementSibling.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Animate progress bars on viewport
+    function isInViewport(element) {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.bottom >= 0
+      );
+    }
+
+    const progressFills = document.querySelectorAll('.progress-fill');
+
+    function animateProgress() {
+      progressFills.forEach(fill => {
+        if (isInViewport(fill) && !fill.classList.contains('animated')) {
+          const progressBar = fill.parentElement;
+          const ariaNow = progressBar.getAttribute('aria-valuenow');
+          fill.style.width = ariaNow + '%';
+          fill.classList.add('animated');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', animateProgress);
+    window.addEventListener('load', () => {
+      animateProgress();
+    });
+  </script>
+</body>
+</html>
